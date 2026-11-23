@@ -167,7 +167,7 @@ Name:     %{?scl_prefix}php
 %global upstream_version 8.1.34
 Version:  8.1.35
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4588 for more details
-%define release_prefix 2
+%define release_prefix 3
 Release:  %{release_prefix}%{?dist}.cpanel
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
@@ -176,7 +176,7 @@ License:  PHP and Zend and BSD
 Group:    Development/Languages
 URL: https://endoflife.date/php
 
-%global litespeed_version 8.3
+%global litespeed_version 8.4
 
 Source0: php-%{upstream_version}.tar.bz2
 Source1: https://www.litespeedtech.com/packages/lsapi/php-litespeed-%{litespeed_version}.tgz
@@ -1165,6 +1165,7 @@ cp ext/bcmath/libbcmath/LICENSE libbcmath_LICENSE
 # and replace it with the latest version
 cd sapi
 tar -xvf %{SOURCE1} --exclude=Makefile.frag --exclude=config.m4
+cp litespeed-%{litespeed_version}/* litespeed
 cd ..
 %endif
 
@@ -2074,6 +2075,9 @@ fi
 %endif
 
 %changelog
+* Tue Nov 17 2026 Cory McIntire <cory.mcintire@webpros.com> - 8.1.35-3
+- EA-13654: Update php-litespeed to 8.4
+
 * Mon Nov 02 2026 Cory McIntire <cory.mcintire@webpros.com> - 8.1.35-2
 - EA-13632: Backport fix for CVE-2026-91765 and CVE-2025-14181
 
