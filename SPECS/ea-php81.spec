@@ -167,7 +167,7 @@ Name:     %{?scl_prefix}php
 %global upstream_version 8.1.34
 Version:  8.1.35
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4588 for more details
-%define release_prefix 3
+%define release_prefix 4
 Release:  %{release_prefix}%{?dist}.cpanel
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
@@ -176,7 +176,7 @@ License:  PHP and Zend and BSD
 Group:    Development/Languages
 URL: https://endoflife.date/php
 
-%global litespeed_version 8.4
+%global litespeed_version 8.5
 
 Source0: php-%{upstream_version}.tar.bz2
 Source1: https://www.litespeedtech.com/packages/lsapi/php-litespeed-%{litespeed_version}.tgz
@@ -2075,6 +2075,9 @@ fi
 %endif
 
 %changelog
+* Mon Nov 30 2026 Cory McIntire <cory.mcintire@webpros.com> - 8.1.35-4
+- EA-13677: Update php-litespeed to 8.5
+
 * Tue Nov 17 2026 Cory McIntire <cory.mcintire@webpros.com> - 8.1.35-3
 - EA-13654: Update php-litespeed to 8.4
 
